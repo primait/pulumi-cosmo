@@ -8,6 +8,17 @@ declare var exports: any;
 const __config = new pulumi.Config("cosmo");
 
 /**
+ * Additional HTTP headers sent with every Cosmo API request.
+ */
+export declare const additionalHeaders: {[key: string]: string} | undefined;
+Object.defineProperty(exports, "additionalHeaders", {
+    get() {
+        return __config.getObject<{[key: string]: string}>("additionalHeaders");
+    },
+    enumerable: true,
+});
+
+/**
  * The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
  */
 export declare const apiKey: string | undefined;

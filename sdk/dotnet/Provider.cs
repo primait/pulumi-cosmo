@@ -65,6 +65,22 @@ namespace Pulumi.Cosmo
 
     public sealed class ProviderArgs : global::Pulumi.ResourceArgs
     {
+        [Input("additionalHeaders", json: true)]
+        private InputMap<string>? _additionalHeaders;
+
+        /// <summary>
+        /// Additional HTTP headers sent with every Cosmo API request.
+        /// </summary>
+        public InputMap<string> AdditionalHeaders
+        {
+            get => _additionalHeaders ?? (_additionalHeaders = new InputMap<string>());
+            set
+            {
+                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
+                _additionalHeaders = Output.All(value, emptySecret).Apply(v => v[0]);
+            }
+        }
+
         /// <summary>
         /// The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
         /// </summary>

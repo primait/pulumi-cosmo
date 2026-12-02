@@ -48,6 +48,14 @@
     },
     "config": {
         "variables": {
+            "additionalHeaders": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "string"
+                },
+                "description": "Additional HTTP headers sent with every Cosmo API request.",
+                "secret": true
+            },
             "apiKey": {
                 "type": "string",
                 "description": "The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable"
@@ -150,6 +158,14 @@
     "provider": {
         "description": "The provider type for the cosmo package. By default, resources use package-wide configuration\nsettings, however an explicit `Provider` instance may be created and passed during resource\nconstruction to achieve fine-grained programmatic control over provider settings. See the\n[documentation](https://www.pulumi.com/docs/reference/programming-model/#providers) for more information.\n",
         "properties": {
+            "additionalHeaders": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "string"
+                },
+                "description": "Additional HTTP headers sent with every Cosmo API request.",
+                "secret": true
+            },
             "apiKey": {
                 "type": "string",
                 "description": "The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable"
@@ -160,6 +176,14 @@
             }
         },
         "inputProperties": {
+            "additionalHeaders": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "string"
+                },
+                "description": "Additional HTTP headers sent with every Cosmo API request.",
+                "secret": true
+            },
             "apiKey": {
                 "type": "string",
                 "description": "The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable"

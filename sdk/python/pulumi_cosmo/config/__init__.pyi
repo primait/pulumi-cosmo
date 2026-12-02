@@ -14,6 +14,11 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 
+additionalHeaders: Optional[str]
+"""
+Additional HTTP headers sent with every Cosmo API request.
+"""
+
 apiKey: Optional[str]
 """
 The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
