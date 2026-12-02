@@ -21,6 +21,13 @@ __config__ = pulumi.Config('cosmo')
 
 class _ExportableConfig(types.ModuleType):
     @_builtins.property
+    def additional_headers(self) -> Optional[str]:
+        """
+        Additional HTTP headers sent with every Cosmo API request.
+        """
+        return __config__.get('additionalHeaders')
+
+    @_builtins.property
     def api_key(self) -> Optional[str]:
         """
         The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable

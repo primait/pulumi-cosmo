@@ -1,6 +1,6 @@
 {
   "resource": true,
   "name": "cosmo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "server": "https://github.com/primait/pulumi-cosmo/releases/download/v${VERSION}/"
 }

@@ -19,18 +19,34 @@ __all__ = ['ProviderArgs', 'Provider']
 @pulumi.input_type
 class ProviderArgs:
     def __init__(__self__, *,
+                 additional_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
                  api_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Provider resource.
 
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_headers: Additional HTTP headers sent with every Cosmo API request.
         :param pulumi.Input[_builtins.str] api_key: The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
         :param pulumi.Input[_builtins.str] api_url: The Api Url to be used: Leave blank to use: https://cosmo-cp.wundergraph.com or use the COSMO_API_URL environment variable
         """
+        if additional_headers is not None:
+            pulumi.set(__self__, "additional_headers", additional_headers)
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
         if api_url is not None:
             pulumi.set(__self__, "api_url", api_url)
+
+    @_builtins.property
+    @pulumi.getter(name="additionalHeaders")
+    def additional_headers(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Additional HTTP headers sent with every Cosmo API request.
+        """
+        return pulumi.get(self, "additional_headers")
+
+    @additional_headers.setter
+    def additional_headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_headers", value)
 
     @_builtins.property
     @pulumi.getter(name="apiKey")
@@ -63,6 +79,7 @@ class Provider(pulumi.ProviderResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
                  api_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -75,6 +92,7 @@ class Provider(pulumi.ProviderResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] additional_headers: Additional HTTP headers sent with every Cosmo API request.
         :param pulumi.Input[_builtins.str] api_key: The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
         :param pulumi.Input[_builtins.str] api_url: The Api Url to be used: Leave blank to use: https://cosmo-cp.wundergraph.com or use the COSMO_API_URL environment variable
         """
@@ -106,6 +124,7 @@ class Provider(pulumi.ProviderResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  api_key: pulumi.Input[Optional[_builtins.str]] = None,
                  api_url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -117,6 +136,7 @@ class Provider(pulumi.ProviderResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ProviderArgs.__new__(ProviderArgs)
 
+            __props__.__dict__["additional_headers"] = pulumi.Output.secret(additional_headers).apply(pulumi.runtime.to_json) if additional_headers is not None else None
             __props__.__dict__["api_key"] = api_key
             __props__.__dict__["api_url"] = api_url
         super(Provider, __self__).__init__(

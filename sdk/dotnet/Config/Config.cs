@@ -32,6 +32,16 @@ namespace Pulumi.Cosmo
 
         private static readonly global::Pulumi.Config __config = new global::Pulumi.Config("cosmo");
 
+        private static readonly __Value<ImmutableDictionary<string, string>?> _additionalHeaders = new __Value<ImmutableDictionary<string, string>?>(() => __config.GetObject<ImmutableDictionary<string, string>>("additionalHeaders"));
+        /// <summary>
+        /// Additional HTTP headers sent with every Cosmo API request.
+        /// </summary>
+        public static ImmutableDictionary<string, string>? AdditionalHeaders
+        {
+            get => _additionalHeaders.Get();
+            set => _additionalHeaders.Set(value);
+        }
+
         private static readonly __Value<string?> _apiKey = new __Value<string?>(() => __config.Get("apiKey"));
         /// <summary>
         /// The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable

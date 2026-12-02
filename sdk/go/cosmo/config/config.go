@@ -11,6 +11,11 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// Additional HTTP headers sent with every Cosmo API request.
+func GetAdditionalHeaders(ctx *pulumi.Context) string {
+	return config.Get(ctx, "cosmo:additionalHeaders")
+}
+
 // The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
 func GetApiKey(ctx *pulumi.Context) string {
 	return config.Get(ctx, "cosmo:apiKey")

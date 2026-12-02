@@ -31,6 +31,9 @@ func NewProvider(ctx *pulumi.Context,
 		args = &ProviderArgs{}
 	}
 
+	if args.AdditionalHeaders != nil {
+		args.AdditionalHeaders = pulumi.ToSecret(args.AdditionalHeaders).(pulumi.StringMapInput)
+	}
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Provider
 	err := ctx.RegisterResource("pulumi:providers:cosmo", name, args, &resource, opts...)
@@ -41,6 +44,8 @@ func NewProvider(ctx *pulumi.Context,
 }
 
 type providerArgs struct {
+	// Additional HTTP headers sent with every Cosmo API request.
+	AdditionalHeaders map[string]string `pulumi:"additionalHeaders"`
 	// The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
 	ApiKey *string `pulumi:"apiKey"`
 	// The Api Url to be used: Leave blank to use: https://cosmo-cp.wundergraph.com or use the COSMO_API_URL environment variable
@@ -49,6 +54,8 @@ type providerArgs struct {
 
 // The set of arguments for constructing a Provider resource.
 type ProviderArgs struct {
+	// Additional HTTP headers sent with every Cosmo API request.
+	AdditionalHeaders pulumi.StringMapInput
 	// The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
 	ApiKey pulumi.StringPtrInput
 	// The Api Url to be used: Leave blank to use: https://cosmo-cp.wundergraph.com or use the COSMO_API_URL environment variable

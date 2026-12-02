@@ -45,6 +45,7 @@ export class Provider extends pulumi.ProviderResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         {
+            resourceInputs["additionalHeaders"] = pulumi.output(args?.additionalHeaders ? pulumi.secret(args.additionalHeaders) : undefined).apply(JSON.stringify);
             resourceInputs["apiKey"] = args?.apiKey;
             resourceInputs["apiUrl"] = args?.apiUrl;
         }
@@ -66,6 +67,10 @@ export class Provider extends pulumi.ProviderResource {
  * The set of arguments for constructing a Provider resource.
  */
 export interface ProviderArgs {
+    /**
+     * Additional HTTP headers sent with every Cosmo API request.
+     */
+    additionalHeaders?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
      * The Api Key to be used: Leave blank to use the COSMO_API_KEY environment variable
      */
